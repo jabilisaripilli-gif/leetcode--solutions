@@ -1,0 +1,13 @@
+class Solution:
+    def removeStars(self, s: str) -> str:
+        top=-1
+        s=list(s)
+        l=[]
+        for i in range(len(s)):
+            if s[i]!="*":
+                top+=1
+                s[top]=s[i]
+            else:
+                top-=1
+        return ''.join(s[:top+1])           
+        
