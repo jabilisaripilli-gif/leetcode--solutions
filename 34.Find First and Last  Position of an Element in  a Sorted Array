@@ -1,0 +1,41 @@
+class Solution:
+    def searchRange(self, nums: List[int], target: int) -> List[int]:
+            start=self.findLeft(nums,target)
+            end=self.findRight(nums,target)
+            return [start,end]
+    def findLeft(self,nums,target):
+        l=0
+        n=len(nums)
+        r=n-1
+        ans=-1
+        while(l<=r):
+            m=(l+r)//2
+            if nums[m]>target:
+                r=m-1
+            elif nums[m]<target:
+                l=m+1
+            else:
+                ans=m
+                r=m-1
+        return ans
+    def findRight(self,nums,target):
+        l=0
+        n=len(nums)
+        r=n-1
+        ans=-1
+        while(l<=r):
+            m=(l+r)//2
+            if nums[m]>target:
+                r=m-1
+            elif nums[m]<target:
+                l=m+1
+            else:
+                ans=m
+                l=m+1
+        return ans            
+        
+        
+
+
+
+        
