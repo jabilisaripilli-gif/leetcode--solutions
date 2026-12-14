@@ -1,0 +1,21 @@
+class Solution:
+    def nextGreaterElements(self, nums: list[int]) -> list[int]:
+        n=len(nums)
+        stack=[]
+        stack.append(0)
+        ans=[-1]*n
+        for i in range(1,n):
+            current=nums[i]
+            while(len(stack)>0 and nums[stack[-1]]<current):
+                ans[stack[-1]]=current
+                stack.pop()
+            stack.append(i)
+        for i in range(0,n):
+            current=nums[i]
+            while(len(stack)>0 and nums[stack[-1]]<current):
+                ans[stack[-1]]=current
+                stack.pop()
+        return ans
+
+        
+        
