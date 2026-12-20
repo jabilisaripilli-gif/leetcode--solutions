@@ -1,0 +1,17 @@
+class Solution:
+    def calculateScore(self, word: str, chars: str, limits: list[int]) -> int:
+        freq={}
+        count=0
+        for i in range(len(word)):
+            if word[i] in freq:
+                freq[word[i]]+=1
+            else:
+                freq[word[i]]=1
+        for i in range(len(chars)):
+            count += min(freq.get(chars[i], 0), limits[i])       
+        return count        
+                
+                
+                    
+                
+        ©leetcode
