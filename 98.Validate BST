@@ -1,0 +1,16 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def isValidBST(self, root: TreeNode | None) -> bool:
+        def isValid(self,node,lower,upper):
+            if node is None:
+                return True
+
+            if(lower is not None and node.val<=lower)or (upper is not None and node.val>=upper):
+                return False
+            return isValid(self,node.left,lower,node.val)and isValid(self,node.right,node.val,upper)                
+        return isValid(self,root,None,None)
